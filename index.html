@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Le ricette di Anna</title>
+<meta name="description" content="Le ricette di dolci di Anna: torte, biscotti, lievitati, creme e dolci delle feste.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://lb9104.github.io/le-ricette-di-anna/">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<meta name="theme-color" content="#800020"><meta name="apple-mobile-web-app-title" content="Ricette Anna">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Le ricette di Anna"><meta property="og:description" content="Torte, biscotti, lievitati, creme e dolci delle feste dal quaderno di cucina di Anna."><meta property="og:url" content="https://lb9104.github.io/le-ricette-di-anna/"><meta property="og:image" content="https://lb9104.github.io/le-ricette-di-anna/anteprima.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Figtree;src:url(font/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Shantell Sans";src:url(font/shantell-sans.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#260b12);--ink:light-dark(#35101a,#fdf0f3);--soft:light-dark(#76525b,#dfb8c1);--line:light-dark(#ecd3d9,#63303c);--cop:#800020;--pois:#b5566d;--rosa:#ff9db5;--field:light-dark(#fbe9ed,#421822)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Shantell Sans","Comic Sans MS",cursive;line-height:1.1;margin:0;font-weight:800}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}[hidden]{display:none!important}
+.hl{background:linear-gradient(transparent 62%,var(--h) 62% 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--cop);color:#fff}
+.top .w{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:8px}
+.logo{font-size:23px;text-decoration:none;margin-right:auto;padding:8px 0}
+.top nav{display:flex;gap:4px}.top nav a,.top button{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;font-weight:600;background:none;border:0;color:#fff}
+.top nav a:hover,.top button:hover,.top nav a[aria-current]{background:#52000f}#mb{background:#52000f}
+.top input{width:260px;height:44px;border:0;border-radius:6px;background:#fff;color:#35101a;padding:0 14px;font-size:16px}
+#menu{background:var(--bg);color:var(--ink);border-bottom:4px solid var(--cop);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;position:absolute;left:0;right:0;top:100%}
+#menu .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 36px;padding-block:22px 28px;align-items:start}
+#menu h2{font-size:20px;margin-bottom:6px}#menu a{display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none}#menu a:hover{background:var(--field)}#menu a span{color:var(--soft)}
+.top i{font-style:normal}.hh{display:none}@media(max-width:480px){.top i{display:none}.hh{display:block}.top .logo{font-size:21px}.top .w{column-gap:8px}}
+@media(max-width:900px){.top nav a.solo{display:none}.top form{order:3;flex:1 0 100%}.top input{width:100%}}
+@media(max-width:700px){#menu .w{grid-template-columns:minmax(0,1fr);gap:22px}#menu{max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px)}}
+</style>
+<header class="top"><div class="w"><a class="logo" href="#home">Le ricette di Anna</a>
+<nav aria-label="Principale"><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button><a class="solo" href="#tutte">Tutte</a><a class="solo" href="#cat-feste">Feste</a><a class="solo" href="#ingredienti">Ingredienti</a><a href="#preferite" aria-label="Preferite"><svg class="hh" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.2" d="M12 20S3.5 14.5 3.5 8.7C3.5 4 9.5 3 12 7c2.5-4 8.5-3 8.5 1.700C20.5 14.500 12 20 12 20z"/></svg><i>Preferite</i><span id="np"></span></a></nav>
+<form role="search" id="fs"><input id="q" type="search" aria-label="Cerca ricetta o ingrediente" placeholder="Cerca ricetta o ingrediente" autocomplete="off" enterkeyhint="search"></form></div>
+<div id="menu" hidden><div class="w"></div></div></header>
+<style>
+.cop{background:var(--cop) radial-gradient(circle,var(--pois) 0 4px,transparent 4.6px) 0 0/34px 34px}
+.cop .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px;padding-top:24px}
+.eti{background:#fff;color:#35101a;border-radius:6px;padding:26px 24px;align-self:center;margin-bottom:28px;box-shadow:6px 6px 0 #52000f}
+.eti h1{font-size:clamp(34px,5.2vw,52px)}.eti p{margin:12px 0 18px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:6px;border:0;background:var(--cop);color:#fff;font-weight:700;text-decoration:none}.bt.b2{background:var(--field);color:var(--ink)}.eti .b2{background:#fbe9ed;color:#35101a}
+.bts{display:flex;flex-wrap:wrap;gap:8px}.cop svg{display:block;width:100%;height:auto}
+section.s{padding-top:44px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}.sh h2{font-size:clamp(26px,4vw,34px)}.sh a{font-weight:600;flex:none;padding:10px 0}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cats a{display:flex;align-items:center;gap:12px;background:var(--h);color:#35101a;border-radius:8px;padding:10px 14px 10px 8px;text-decoration:none;min-height:92px}
+.cats svg{width:92px;flex:none}.cats b{font:700 19px/1.15 "Shantell Sans",cursive;display:block}.cats a:hover b,.card:hover b{text-decoration:underline}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+.card{position:relative}.card a{display:block;text-decoration:none}.card .im{background:var(--h);border-radius:8px;display:block;padding:12px}.card svg{display:block;width:100%;height:auto;max-height:150px}
+.card b{display:block;font-size:17px;line-height:1.25;margin-top:9px;overflow-wrap:break-word}.card small{color:var(--soft);font-size:15px}
+.cu{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}.cu svg,.card .cu svg{width:24px;height:24px}.cu path{fill:none;stroke:#800020;stroke-width:2.2}.cu[aria-pressed=true] path{fill:#d92a3c;stroke:#d92a3c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a,.chips button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--field);text-decoration:none}.chips span{color:var(--soft)}.chips [aria-pressed=true]{background:var(--cop);color:#fff;font-weight:600}
+@media(max-width:900px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.cop .w{grid-template-columns:minmax(0,1fr);gap:0;padding-top:18px}.eti{padding:18px;margin-bottom:10px}.cop svg{max-width:330px;margin:auto}.gr,.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.cats{gap:10px}.cats a{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px 14px}.cats svg{width:80px}.cats a:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}.cats b{font-size:17px}}
+</style>
+<div id="home" hidden><div class="cop"><div class="w"><div class="eti"><h1>Le ricette di Anna</h1><p>Dolci di casa dal quaderno di cucina, con le ricette delle amiche e le note a margine.</p><div class="bts"><a class="bt" href="#tutte">Sfoglia le ricette</a><button class="bt b2" id="caso" type="button">Sorprendimi</button></div></div>
+<svg viewBox="0 0 520 330" role="img" aria-label="Una torta red velvet su un’alzata, con biscotti ad alberello">
+<ellipse cx="250" cy="318" rx="250" ry="26" fill="#52000f"/>
+<path d="M205 316h90l-24-50h-42z" fill="#d5e9ee"/><path d="M250 266h21l24 50h-45z" fill="#a9ccd6"/>
+<path d="M70 246h360c0 18-60 28-180 28S70 264 70 246z" fill="#a9ccd6"/><ellipse cx="250" cy="246" rx="180" ry="17" fill="#eaf6f8"/>
+<path d="M118 112v122c0 22 264 22 264 0V112z" fill="#fff6ea"/>
+<path d="M300 116v137c50-3 82-9 82-19V112z" fill="#eddcc8"/>
+<path d="M170 128l80-14v138c-34 0-60-2-80-5z" fill="#b3202f"/><path d="M250 114l66 16v120c-20 2-42 3-66 3z" fill="#8c1424"/>
+<path d="M170 164l80-7 66 7v12l-66-6-80 6zM170 206l80-4 66 4v12l-66-4-80 4z" fill="#fff6ea"/>
+<path d="M118 112c0-24 264-24 264 0 0 8-28 14-66 16l-66-14-80 14c-32-3-52-9-52-16z" fill="#fffdf8"/>
+<g fill="#ff9db5"><circle cx="142" cy="102" r="13"/><circle cx="358" cy="102" r="13"/><circle cx="184" cy="92" r="13"/><circle cx="316" cy="92" r="13"/><circle cx="250" cy="87" r="14"/></g>
+<g fill="#ffd0dc"><circle cx="138" cy="98" r="5"/><circle cx="354" cy="98" r="5"/><circle cx="180" cy="88" r="5"/><circle cx="312" cy="88" r="5"/><circle cx="246" cy="82" r="5"/></g>
+<path d="M250 76c-20-10-19-37 0-31 19-6 20 21 0 31z" fill="#d92a3c"/><path d="M250 47c3-16 13-22 24-24" fill="none" stroke="#2c8a5c" stroke-width="4" stroke-linecap="round"/>
+<g id="alb"><path d="M446 202l36 48h-20l28 40h-34v20h-20v-20h-34l28-40h-20z" fill="#d18a4a" stroke="#a9652c" stroke-width="5" stroke-linejoin="round"/><path d="M430 240q16 10 32 0M420 276q26 14 52 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(-362 40) rotate(-9 446 260) scale(.92)"><path d="M446 202l36 48h-20l28 40h-34v20h-20v-20h-34l28-40h-20z" fill="#d18a4a" stroke="#a9652c" stroke-width="5" stroke-linejoin="round"/><path d="M430 240q16 10 32 0M420 276q26 14 52 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+</svg></div></div>
+<div class="w"><section class="s"><div class="sh"><h2>Categorie</h2></div><div class="cats" id="hc"></div></section>
+<section class="s"><div class="sh"><h2>È tempo di feste</h2><a href="#cat-feste">Vedi tutte</a></div><div class="gr" id="hf"></div></section>
+<section class="s"><div class="sh"><h2>Cosa hai in casa?</h2><a href="#ingredienti">Tutti gli ingredienti</a></div><div class="chips" id="hi"></div></section>
+<section class="s"><div class="sh"><h2>Cuociono in 20 minuti</h2><a href="#veloci">Vedi tutte</a></div><div class="gr" id="hv"></div></section>
+<section class="s"><div class="sh"><h2>A forno spento</h2><a href="#senza-forno">Vedi tutte</a></div><div class="gr" id="hs"></div></section></div></div>
+<style>
+.pg{padding-block:14px 20px}.bri{font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 8px}.bri a{padding:8px 0}.bri span{padding:8px 0}
+.pg h1{font-size:clamp(32px,6vw,50px);margin:6px 0 16px}.tool{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin:18px 0}.tool p{margin:0;color:var(--soft)}
+.tool select{height:44px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.vuoto{background:var(--field);padding:28px 22px;border-radius:8px;max-width:60ch}.vuoto p{margin:0 0 16px}
+.ric{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--h);color:#35101a;border-radius:10px;padding:24px clamp(18px,4vw,40px);margin-bottom:26px}
+.ric svg.ill{width:100%;max-height:250px;display:block}.dati{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 20px}.dati div{display:flex;flex-direction:column}.dati dt{font-size:15px}.dati dd{margin:0;font:700 21px/1.2 "Shantell Sans",cursive}
+.ric .b2{background:#fff;color:#35101a}
+.due{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.due h2{font-size:27px;margin-bottom:12px}.due h3{font-size:19px;margin:20px 0 4px}
+.dosi{display:flex;gap:6px;margin-bottom:10px}.dosi button{flex:1;min-height:44px;border:0;border-radius:6px;background:var(--field)}.dosi [aria-pressed=true]{background:var(--cop);color:#fff;font-weight:700}
+.ing label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}.ing input{width:22px;height:22px;flex:none;accent-color:var(--cop)}.ing input:checked+span{text-decoration:line-through;color:var(--soft)}
+#cp{margin-top:16px}#avd{color:var(--soft);font-size:15px;margin:10px 0 0}
+.passi{margin:0;padding-left:1.5em}.passi li{padding:0 0 14px 6px}.passi li::marker{font:700 20px "Shantell Sans",cursive}
+.nota{font:500 20px/1.4 "Shantell Sans",cursive;background:var(--h);color:#35101a;padding:14px 18px;border-radius:4px;margin:10px 0 18px}.avv{background:var(--field);padding:14px 18px;border-radius:6px;margin:0 0 14px}.avv b{display:block}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}details img{display:block;max-width:100%;border-radius:4px}
+.fo{margin-top:12px}
+@media(max-width:700px){.ric{grid-template-columns:minmax(0,1fr);gap:8px}.ric svg.ill{max-height:170px;order:-1}.due{grid-template-columns:minmax(0,1fr);gap:30px}}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--cop);color:#fff}
+dialog .in{height:100%;max-width:860px;margin:auto;padding:16px max(20px,4vw) 24px;display:flex;flex-direction:column}.in header{display:flex;justify-content:space-between;align-items:center;gap:14px}.in #ct{flex:1;overflow:auto;display:grid;align-content:center;font:700 clamp(25px,5vw,42px)/1.3 "Shantell Sans",cursive;padding-block:16px}.in .bar{height:8px;background:#52000f;border-radius:4px;margin-bottom:16px}.in .bar i{display:block;height:100%;background:var(--rosa);border-radius:4px}.in .bts{flex-wrap:nowrap}.in .bts button{flex:1;min-height:60px}.in button{background:#fff;color:#35101a}.in button:disabled{opacity:.4}
+.pie{background:var(--cop);color:#fff;margin-top:52px;padding-block:32px}.pie .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}.pie p{margin:10px 0 0;max-width:60ch}.pie ul{columns:2;column-gap:28px}.pie li{break-inside:avoid}.pie li a{display:block;padding:9px 0}@media(max-width:700px){.pie .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<noscript><p class="w">Per sfogliare le ricette serve JavaScript attivo nel browser.</p></noscript>
+<main id="v" class="w pg" hidden></main>
+<dialog id="cuc" aria-label="Modalità cucina"><div class="in"><header><span id="cn"></span><button class="bt" id="cx" type="button">Chiudi</button></header><div id="ct" aria-live="polite"></div><div class="bar"><i id="cb"></i></div><div class="bts"><button class="bt" id="ci" type="button">Indietro</button><button class="bt" id="ca" type="button">Avanti</button></div></div></dialog>
+<footer class="pie"><div class="w"><div><span class="logo">Le ricette di Anna</span><p>Trascritte dal quaderno: dove manca un dato, manca anche qui.</p><p>I filtri guardano gli ingredienti scritti. Per celiachia e allergie controlla sempre le etichette dei prodotti che usi.</p><p>Niente cookie né statistiche: le preferite restano sul tuo dispositivo. Il sito è ospitato su GitHub Pages.</p></div><ul id="fc"></ul></div></footer>
+<script src="ricette.js"></script>
+<script>
+{
+const R=window.RICETTE,$=s=>document.querySelector(s),V=$("#v");
+const COL=["#ff9db5","#7fd0f2","#ffe04d","#6fd3a8","#ffb066"];
+// ---- categorie: nome, colore, illustrazione
+const C={torte:["Torte e ciambelloni",COL[0],"cake"],muffin:["Muffin, plumcake e tortini",COL[3],"cup"],biscotti:["Biscotti e meringhe",COL[1],"cookie"],crostate:["Crostate, sbriciolate e crumble",COL[4],"pie"],freddi:["Dolci freddi e al cucchiaio",COL[2],"glass"],padella:["Panini, crepes e fritti",COL[0],"donut"],creme:["Creme, salse e frosting",COL[3],"bowl"],feste:["Per le feste",COL[1],"tree"],bere:["Da bere",COL[4],"mug"]};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'").toLowerCase();
+for(const r of R){r.id=norm(r.t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");r.ing=norm(r.i.join(" "));r.k=norm(r.t)+" "+r.ing+" "+norm(C[r.c][0]);const m=(r.m||"").match(/\d+(?= min)/g);r.min=r.f&&m?m.reduce((a,b)=>a+ +b,0):999}
+const E={"senza-uova":["Senza uova",r=>!/uov|album|tuorl/.test(r.ing)],"senza-burro":["Senza burro",r=>!/burro/.test(r.ing)],"senza-glutine":["Senza glutine o adattabili",r=>r.g||r.gv],"senza-forno":["Senza forno",r=>!r.f&&!r.o],veloci:["Cuociono in 20 minuti",r=>r.min<=20]};
+const re=x=>r=>x.test(r.ing);
+const I={cioccolato:["Cioccolato",re(/cioccolato/)],cacao:["Cacao",re(/cacao/)],ricotta:["Ricotta",re(/ricotta/)],yogurt:["Yogurt",re(/yogurt/)],mascarpone:["Mascarpone",re(/mascarpone/)],philadelphia:["Philadelphia",re(/philadelphia/)],panna:["Panna",re(/panna/)],albumi:["Albumi avanzati",r=>/album/.test(r.ing)&&!/tuorl|\buov/.test(r.ing)],mele:["Mele",r=>/\bmel[ae]\b/.test(r.ing.replace(/aceto di mele/g,""))],limone:["Limone",re(/limone/)],arancia:["Arancia",re(/aranci?a|arance/)],banane:["Banane",re(/banan/)],"frutta-secca":["Noci, nocciole e mandorle",re(/\bnoci\b|nocciol|mandorl/)],miele:["Miele",r=>/\d+ g miele/.test(r.ing)],cannella:["Cannella",re(/cannella/)],caffe:["Caffè",re(/caffe/)],marmellata:["Marmellata",re(/marmellata|confettura/)],lievito:["Lievito di birra",re(/lievito di birra/)]};
+const LINK={"red-velvet-cupcake":"frosting-red-velvet","red-velvet-cake":"frosting-red-velvet","frosting-red-velvet":"red-velvet-cake","frosting-al-caramello":"salsa-mou","salsa-mou":"frosting-al-caramello","tiramisu":"crema-mascarpone-con-uova-pastorizzate","torta-fredda-allo-yogurt":"torta-fredda-allo-yogurt-seconda-versione"};
+// ---- illustrazioni
+const S={
+cake:(a,b)=>`<path d="M10 82h100l-6 6H16z" fill="#fff"/><path d="M20 46l66-20 14 18v36H20z" fill="${a}"/><path d="M86 26l14 18v36H86z" fill="${b}"/><path d="M20 60h80v6H20z" fill="#fffaf0"/><path d="M20 46l66-20c8 2 14 9 14 18H20z" fill="#fffaf0"/><circle cx="76" cy="27" r="7" fill="#d92a3c"/>`,
+ring:(a,b)=>`<ellipse cx="60" cy="80" rx="52" ry="7" fill="#fff"/><path d="M14 48c0-34 92-34 92 0v18c0 18-92 18-92 0z" fill="${a}"/><path d="M60 80c30 0 46-6 46-14V48c0-9-6-15-16-19 8 18 2 40-30 51z" fill="${b}"/><ellipse cx="60" cy="42" rx="17" ry="7" fill="#5a3218"/><path d="M34 32l6 14M84 33l-7 13M26 56l3 14M92 56l-3 14" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`,
+loaf:(a,b)=>`<path d="M12 80h96v6H12z" fill="#fff"/><path d="M18 44c-6-22 22-24 42-24s50 2 44 24l-6 36H24z" fill="${a}"/><path d="M24 80l-2-14h78l-2 14z" fill="${b}"/><path d="M36 36c14-8 34-8 50 0" stroke="${b}" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#5a3218"><circle cx="42" cy="52" r="3.500"/><circle cx="62" cy="48" r="3.500"/><circle cx="82" cy="54" r="3.500"/></g>`,
+cup:(a,b)=>`<path d="M34 50h52l-8 36H42z" fill="#800020"/><path d="M46 50l3 36M60 50v36M74 50l-3 36" stroke="#b5566d" stroke-width="4"/><path d="M28 50c-8-14 8-20 12-20 2-16 38-16 40 0 8 0 20 8 12 20z" fill="${a}"/><path d="M92 50c8-12-4-20-12-20 2 10-8 16-24 20z" fill="${b}"/><circle cx="60" cy="14" r="6" fill="#d92a3c"/>`,
+sq:(a,b)=>`<path d="M14 50l32-12 30 12v22L46 86 14 72z" fill="${b}"/><path d="M14 50l32-12 30 12-30 13z" fill="${a}"/><path d="M52 26l30-12 28 11v22L82 60 52 48z" fill="${b}"/><path d="M52 26l30-12 28 11-28 13z" fill="${a}"/><g fill="#f0d9b0"><circle cx="46" cy="50" r="4"/><circle cx="83" cy="25" r="4"/><circle cx="34" cy="54" r="2.500"/></g>`,
+pie:(a,b)=>`<ellipse cx="60" cy="52" rx="52" ry="34" fill="#a9652c"/><ellipse cx="60" cy="47" rx="52" ry="33" fill="#eebb70"/><ellipse cx="60" cy="46" rx="42" ry="25" fill="${a}"/><path d="M34 27l36 42M56 21l36 42M86 27L48 70M64 21L26 62" stroke="#eebb70" stroke-width="6" stroke-linecap="round"/>`,
+cookie:(a,b)=>`<circle cx="42" cy="50" r="31" fill="${b}"/><circle cx="41" cy="47" r="30" fill="${a}"/><circle cx="86" cy="61" r="23" fill="${b}"/><circle cx="85" cy="58" r="22" fill="${a}"/><g fill="#5a3218"><circle cx="32" cy="38" r="4"/><circle cx="50" cy="34" r="3.500"/><circle cx="47" cy="54" r="4.500"/><circle cx="29" cy="58" r="3.500"/><circle cx="80" cy="52" r="3.500"/><circle cx="92" cy="60" r="4"/><circle cx="80" cy="68" r="3"/></g>`,
+cat:(a,b)=>`<g transform="rotate(-18 60 45)"><rect x="14" y="14" width="84" height="17" rx="8.500" fill="${a}" stroke="${b}" stroke-width="4"/><rect x="22" y="38" width="84" height="17" rx="8.500" fill="${a}" stroke="${b}" stroke-width="4"/><rect x="12" y="62" width="84" height="17" rx="8.500" fill="${a}" stroke="${b}" stroke-width="4"/></g>`,
+corn:(a,b)=>`<path d="M12 70C14 26 40 14 60 14s46 12 48 56c0 8-14 8-18-2-6-16-16-22-30-22s-24 6-30 22c-4 10-18 10-18 2z" fill="${a}"/><path d="M40 20l6 28M60 14v32M80 20l-6 28M22 42l18 14M98 42L80 56" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`,
+mer:()=>`<path d="M14 80c-6-12 6-18 12-18-4-12 10-16 14-14 0-10 6-18 12-22 2 10 8 14 6 24 10 0 12 10 8 14 8 2 10 12 4 16z" fill="#fff"/><path d="M64 82c-4-10 4-14 10-14-2-10 6-12 10-12 0-6 4-12 8-14 2 8 4 10 4 16 8 0 10 8 6 12 6 2 6 10 2 12z" fill="#fff7ec"/><path d="M26 64c10 6 28 6 38 2M74 70c8 4 20 4 28 0" stroke="#d9cbe0" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+tree:()=>`<path d="M60 6l26 32H74l20 26H68v18H52V64H26l20-26H34z" fill="#d18a4a" stroke="#a9652c" stroke-width="4" stroke-linejoin="round"/><path d="M46 32q14 8 28 0M40 57q20 10 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="20" r="3" fill="#d92a3c"/><circle cx="54" cy="47" r="3" fill="#d92a3c"/><circle cx="68" cy="47" r="3" fill="#d92a3c"/>`,
+donut:()=>`<circle cx="60" cy="48" r="38" fill="#a9652c"/><circle cx="60" cy="45" r="38" fill="#eebb70"/><path d="M60 11a34 34 0 0 1 34 34c0 8-8 4-10 12s-10 2-16 10-12-2-20 2-8-8-14-10-8-8-8-14a34 34 0 0 1 34-34z" fill="#5a3218"/><circle cx="60" cy="44" r="13" fill="var(--h)"/><path d="M38 34l6-4M62 21l7 2M80 36l3 6M36 50l5 4M72 60l6-3" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+bun:(a,b)=>`<path d="M10 70c0-34 56-36 56 0 0 12-56 12-56 0z" fill="#c98a3f"/><path d="M12 64c2-28 50-28 52 0z" fill="#eebb70"/><path d="M52 74c0-36 60-38 60 0 0 12-60 12-60 0z" fill="#b87832"/><path d="M54 67c4-30 52-30 56 0z" fill="#f2c57e"/>${b?'<g fill="#5a3218"><circle cx="30" cy="54" r="3"/><circle cx="44" cy="50" r="3"/><circle cx="72" cy="56" r="3.500"/><circle cx="88" cy="50" r="3.500"/><circle cx="96" cy="60" r="3"/></g>':""}`,
+pan:()=>`<ellipse cx="60" cy="80" rx="52" ry="7" fill="#fff"/><g stroke="#a9652c" stroke-width="3" fill="#eebb70"><ellipse cx="60" cy="70" rx="42" ry="10"/><ellipse cx="60" cy="58" rx="42" ry="10"/><ellipse cx="60" cy="46" rx="42" ry="10"/><ellipse cx="60" cy="34" rx="42" ry="10"/></g><path d="M34 34c6-8 48-8 52 0 2 8-6 4-6 14s-8 8-8 0-14-4-20-4-20 0-18-10z" fill="#8c4a14"/><path d="M50 24l14-5 12 6-13 6z" fill="#fff0a8"/>`,
+glass:(a,b)=>`<path d="M30 14h60l-8 62c-1 10-43 10-44 0z" fill="#fff"/><path d="M34 36h52l-2 14H36z" fill="${a}"/><path d="M37 60h46l-2 14c-2 6-40 6-42 0z" fill="${b}"/><path d="M28 16c4-16 60-16 64 0 0 8-64 8-64 0z" fill="#fffaf0"/><path d="M40 11l6-3M58 7l7 1M76 12l5 3" stroke="#5a3218" stroke-width="4" stroke-linecap="round"/>`,
+che:(a,b)=>`<path d="M10 82h100l-6 6H16z" fill="#fff"/><path d="M18 50l68-22 16 18v34H18z" fill="${a}"/><path d="M86 28l16 18v34H86z" fill="${b}"/><path d="M18 70h84v12H18z" fill="#8c5426"/><path d="M18 50l68-22c9 2 16 9 16 18H18z" fill="#fffdf6"/>`,
+pc:()=>`<ellipse cx="60" cy="78" rx="50" ry="9" fill="#800020"/><path d="M36 26h48l10 48c0 9-68 9-68 0z" fill="#fffaf0"/><path d="M84 26l10 48c0 5-16 7-28 7 14-10 14-40 6-55z" fill="#eadfce"/><path d="M36 26c0-10 48-10 48 0 2 10 0 22-6 22s-4-12-10-12-4 20-10 20-6-22-12-20-8 6-10-10z" fill="#d92a3c"/>`,
+cone:()=>`<path d="M38 46h44L60 90z" fill="#d18a4a"/><path d="M44 54l22 22M56 48l16 16M76 54L54 76M64 48L48 64" stroke="#a9652c" stroke-width="3"/><circle cx="46" cy="36" r="17" fill="#ffd0dc"/><circle cx="74" cy="36" r="17" fill="#fff0a8"/><circle cx="60" cy="19" r="17" fill="#d92a3c"/><circle cx="54" cy="14" r="4" fill="#fff"/>`,
+sal:()=>`<path d="M40 22h50c22 0 22 48 0 48H40z" fill="#4a2513"/><ellipse cx="38" cy="46" rx="18" ry="24" fill="#6d3a1f"/><g fill="#eebb70"><path d="M30 34l9-3 3 8-9 3zM40 50l8-2 2 9-9 1zM26 52l7-2 2 8-7 1z"/></g><path d="M66 26l8 38M86 26l-6 38" stroke="#fff" stroke-width="3" opacity=".8"/>`,
+roll:()=>`<path d="M42 18h48c26 0 26 62 0 62H42z" fill="#4a2513"/><circle cx="42" cy="49" r="31" fill="#6d3a1f"/><path d="M42 49c0-8 12-6 12 3 0 13-23 14-26-1-3-18 20-26 32-14 14 14 2 36-16 36" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>`,
+bowl:(a,b)=>`<path d="M74 40L104 6" stroke="#8aa3ad" stroke-width="6" stroke-linecap="round"/><path d="M14 42c6-22 26-10 32-20 8-12 20 4 28 6 12 0 30 0 32 14z" fill="${a}"/><path d="M12 42h96c0 26-16 42-34 44H46C28 84 12 68 12 42z" fill="#800020"/><path d="M108 42c0 26-16 42-34 44H62c22-6 28-24 28-44z" fill="#52000f"/>`,
+mug:()=>`<path d="M84 38c30-6 30 36-4 32" fill="none" stroke="#fff" stroke-width="8"/><path d="M22 28h64l-4 48c-1 10-55 10-56 0z" fill="#fff"/><ellipse cx="54" cy="28" rx="32" ry="8" fill="#5a3218"/><path d="M44 26c4-4 16-4 20 0" stroke="#fffaf0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 14c-4-5 4-7 0-12M62 14c-4-5 4-7 0-12" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/>`,
+moj:()=>`<path d="M36 16h48l-6 68H42z" fill="#e4f7ee"/><path d="M38 34h44l-4 48H42z" fill="#b9e8c4"/><path d="M46 42l14-4 4 14-14 4zM60 60l12-3 4 12-13 3z" fill="#fff"/><path d="M80 4L58 74" stroke="#d92a3c" stroke-width="4"/><path d="M40 20c-14-2-16-16-6-18 8 2 12 10 6 18zM46 20c-2-14 10-20 16-14 2 8-6 14-16 14z" fill="#1f8a4c"/><circle cx="84" cy="22" r="13" fill="#7cc142"/><circle cx="84" cy="22" r="9" fill="#e0f3b0"/>`,
+pand:()=>`<path d="M42 14h36l22 68H20z" fill="#eebb70"/><path d="M60 14h18l22 68H72z" fill="#cf9040"/><path d="M50 14L38 82M60 14v68M70 14l12 68" stroke="#b87832" stroke-width="3"/><path d="M42 14c0-10 36-10 36 0l5 16c-4 6-8-2-12 4s-8-4-12 2-8-6-12-1-6-4-10-3z" fill="#fff"/>`,
+coal:()=>`<path d="M14 66l14-26 24-4 14 20-8 26-34 2z" fill="#2c2438"/><path d="M28 40l24-4 14 20-26 4z" fill="#554868"/><path d="M62 46l14-26 22 2 12 24-14 26-26-2z" fill="#3a3049"/><path d="M76 20l22 2 12 24-28 0z" fill="#6b5d80"/><g fill="#fff"><circle cx="42" cy="48" r="2.500"/><circle cx="90" cy="34" r="2.500"/><circle cx="34" cy="68" r="2"/><circle cx="84" cy="58" r="2"/></g>`,
+crep:()=>`<ellipse cx="60" cy="74" rx="54" ry="11" fill="#fff"/><path d="M14 68L54 14c24 2 44 24 50 48-26 14-60 16-90 6z" fill="#f2c57e"/><path d="M14 68l40-54c8 18 8 40 4 58-16 2-30 0-44-4z" fill="#dba04f"/><path d="M66 34l26 24M64 48l18 14" stroke="#5a3218" stroke-width="4" stroke-linecap="round"/>`};
+const CH=["#7a4122","#4f2712"],GI=["#ffdf8f","#e6b34e"],RO=["#c32638","#8c1424"],DO=["#eebb70","#b87832"],PA=["#fff3d2","#ecd6a2"];
+function ill(r){const t=norm(r.t),c=/cioccolat|cacao|sacher|tenerina|brownies|nutella/.test(t),x=c?CH:GI;let k,a=x;
+ if(/pandoro/.test(t))k="pand";else if(/^carbone/.test(t))k="coal";else if(/pastiera/.test(t)){k="pie";a=["#f3cf7c"]}else if(/ciaramicola/.test(t)){k="ring";a=["#fff","#e58aa0"]}else if(/natale/.test(t))k="tree";
+ else if(/salame/.test(t))k="sal";else if(/rotolo/.test(t))k="roll";else if(/ciambellone/.test(t)){k="ring";a=c?CH:DO}else if(/plumcake|banana/.test(t)){k="loaf";a=DO}else if(/brownies|quadrotti/.test(t)){k="sq";a=c?CH:PA}
+ else if(/red velvet cupcake/.test(t)){k="cup";a=["#fffaf0","#eadfce"]}else if(/muffin|tortini/.test(t)){k="cup";a=c?CH:DO}else if(/frosting|crema (allo|masc)|salsa/.test(t)){k="bowl";a=c?CH:/caramello|mou/.test(t)?DO:["#fffaf0"]}
+ else if(/red velvet/.test(t)){k="cake";a=RO}else if(/cheesecake|torta fredda|oreo/.test(t)){k="che";a=PA}else if(/panna cotta/.test(t))k="pc";else if(/gelato/.test(t))k="cone";else if(/tiramisu|crema di caffe/.test(t)){k="glass";a=["#d9a566","#6d3a1f"]}
+ else if(/meringhe/.test(t))k="mer";else if(/lingue/.test(t)){k="cat";a=DO}else if(/cornetti/.test(t)){k="corn";a=DO}else if(/pancake/.test(t))k="pan";else if(/crepes/.test(t))k="crep";else if(/ciambelle/.test(t))k="donut";else if(/panini|pangoccioli/.test(t)){k="bun";a=[0,/pango/.test(t)]}
+ else if(/mojito/.test(t))k="moj";else if(/cioccolata/.test(t))k="mug";else if(r.c==="crostate"){k="pie";a=[/ciocc/.test(t)?"#5a3218":/limone|mele/.test(t)?"#f3cf7c":"#c32638"]}else if(r.c==="biscotti"){k="cookie";a=DO}else k="cake";
+ return svg(k,a)}
+const svg=(k,a,c="ill")=>`<svg class="${c}" viewBox="0 0 120 92" aria-hidden="true">${S[k](...(a||DO))}</svg>`;
+R.forEach((r,n)=>r.h=COL[(n*2+(n/5|0))%5]);
+// ---- preferite (restano su questo dispositivo)
+let P=new Set();try{P=new Set(JSON.parse(localStorage.getItem("ricette-preferite")||"[]"))}catch(e){}
+const conta=()=>{$("#np").textContent=P.size?`\u00a0(${P.size})`:""};
+const cuore=r=>`<button class="cu" type="button" data-p="${r.id}" aria-pressed="${P.has(r.id)}" aria-label="Salva ${r.t} tra le preferite"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 14.500 3.500 8.700C3.500 4 9.500 3 12 7c2.500-4 8.500-3 8.500 1.700C20.500 14.500 12 20 12 20z"/></svg></button>`;
+const tempo=r=>[r.f,r.m].filter(Boolean).join(", ");
+const card=r=>`<div class="card" style="--h:${r.h}"><a href="#${r.id}"><span class="im">${ill(r)}</span><b>${r.t}</b><small>${tempo(r)||"Impasto base"}</small></a>${cuore(r)}</div>`;
+const n=f=>R.filter(f).length,catN=k=>n(r=>r.c===k);
+const voce=(h,t,q)=>`<li><a href="#${h}">${t} <span>${q}</span></a></li>`;
+// ---- parti fisse
+$("#menu .w").innerHTML=`<div><h2>Categorie</h2><ul>${voce("tutte","Tutte le ricette",R.length)}${Object.keys(C).map(k=>voce("cat-"+k,C[k][0],catN(k))).join("")}</ul></div><div><h2>Per esigenza</h2><ul>${Object.keys(E).map(k=>voce(k,E[k][0],n(E[k][1]))).join("")}</ul></div><div><h2>Per ingrediente</h2><ul>${Object.keys(I).slice(0,8).map(k=>voce("ing-"+k,I[k][0],n(I[k][1]))).join("")}${voce("ingredienti","Tutti gli ingredienti","")}</ul></div>`;
+$("#fc").innerHTML=[["tutte","Tutte le ricette"],...Object.keys(C).map(k=>["cat-"+k,C[k][0]]),["ingredienti","Ingredienti"],["preferite","Preferite"]].map(x=>`<li><a href="#${x[0]}">${x[1]}</a></li>`).join("");
+$("#hc").innerHTML=Object.keys(C).map(k=>`<a href="#cat-${k}" style="--h:${C[k][1]}">${svg(C[k][2],k==="torte"?RO:k==="crostate"?["#c32638"]:k==="freddi"?["#d9a566","#6d3a1f"]:k==="creme"?["#fffaf0"]:k==="muffin"?["#fffaf0","#eadfce"]:DO)}<span><b>${C[k][0]}</b>${catN(k)} ricette</span></a>`).join("");
+const chipI=(k,i)=>`<a href="#ing-${k}">${I[k][0]} <span>${n(I[k][1])}</span></a>`;
+$("#hi").innerHTML=Object.keys(I).slice(0,12).map(chipI).join("");
+function casa(){const by=a=>a.map(i=>card(R.find(r=>r.id===i))).join("");
+ $("#hf").innerHTML=by(["alberelli-di-natale-con-ghiaccia","pandoro-in-giornata","carbone","biscotti-di-natale"]);
+ $("#hv").innerHTML=by(["muffin-all-acqua","biscotti-cocco-e-cioccolato","tortini-cuore-morbido-al-cioccolato","red-velvet-cupcake"]);
+ $("#hs").innerHTML=by(["tiramisu","torta-oreo","panna-cotta","salame-di-cioccolato"])}
+// ---- elenchi
+const on=new Set();let ord="q",cur="",base=[];
+const bri=(...a)=>`<nav class="bri" aria-label="Percorso"><a href="#home">Home</a>${a.map(x=>`<span>/</span>${x[1]?`<a href="#${x[1]}">${x[0]}</a>`:`<span>${x[0]}</span>`}`).join("")}</nav>`;
+function elenco(t,h,l,vuoto){base=l;on.clear();
+ V.innerHTML=bri([t])+`<h1 style="--h:${h}"><span class="hl"></span></h1>${l.length?`<div class="chips" id="fil">${Object.keys(E).filter(k=>k!==cur).map(k=>`<button type="button" data-f="${k}" aria-pressed="false">${E[k][0]}</button>`).join("")}</div><div class="tool"><p id="conta" aria-live="polite"></p><label>Ordina per <select id="ord"><option value="q">quaderno</option><option value="a">nome</option><option value="t">cottura più breve</option></select></label></div><div class="gr" id="gr"></div>`:`<div class="vuoto"><p>${vuoto}</p><a class="bt" href="#tutte">Sfoglia le ricette</a></div>`}`;
+ V.querySelector("h1 span").textContent=t;if(l.length){$("#ord").value=ord;griglia()}}
+function griglia(){const l=base.filter(r=>[...on].every(k=>E[k][1](r)));if(ord==="a")l.sort((a,b)=>a.t.localeCompare(b.t,"it"));if(ord==="t")l.sort((a,b)=>a.min-b.min);
+ $("#conta").textContent=l.length===1?"1 ricetta":l.length?l.length+" ricette":"Nessuna ricetta con questi filtri: prova a toglierne uno.";$("#gr").innerHTML=l.map(card).join("")}
+const trova=q=>{const w=norm(q).split(/\s+/).filter(Boolean);return R.filter(r=>w.every(x=>r.k.includes(x)))};
+// ---- scheda
+const FR={"½":.5,"¼":.25,"¾":.75};
+const num=x=>x in FR?FR[x]:parseFloat(x.replace(",","."));
+const fmt=(n,u)=>{const p=/^\s*(g|ml)\b/.test(u);if(p)return String(n>=20?Math.round(n):Math.round(n*10)/10).replace(".",",");const a=Math.floor(n+.001),b=n-a,f=Math.abs(b-.5)<.02?"½":Math.abs(b-.25)<.02?"¼":Math.abs(b-.75)<.02?"¾":"";return b<.02?String(a):f?(a||"")+f:String(Math.round(n*10)/10).replace(".",",")};
+const PL={uovo:"uova",tuorlo:"tuorli",albume:"albumi",bustina:"bustine",cucchiaio:"cucchiai",cucchiaino:"cucchiaini",bicchiere:"bicchieri",tazza:"tazze",panetto:"panetti",pizzico:"pizzichi",limone:"limoni",arancia:"arance",intera:"intere"},SG=Object.fromEntries(Object.entries(PL).map(x=>[x[1],x[0]]));
+const accorda=s=>{const m=s.match(/^([\d,½¼¾–]+) (\S+?)(,?)(?= |$)/);if(!m)return s;const uno=/^(1|½|¼|¾)$/.test(m[1]),w=(uno?SG:PL)[m[2]];return w?s.replace(m[2],w):s};
+const dose=(s,x)=>x===1?s:accorda(s.replace(/^([½¼¾]|\d+(?:,\d+)?)(?:–(\d+(?:,\d+)?))?(?=\s)(.*)$/,(m,a,b,u)=>fmt(num(a)*x,u)+(b?"–"+fmt(num(b)*x,u):"")+u));
+
+let dx=1;
+function scheda(r){dx=1;const h=C[r.c][1];V.style.setProperty("--h",h);
+ const d=[["Forno",r.f],[r.f?"Cottura":"Come",r.m],["Dose e stampo",r.q],["Senza glutine",r.gv]].filter(x=>x[1]);
+ const lk=R.find(x=>x.id===LINK[r.id]),pari=R.filter(x=>x.c===r.c&&x!==r),j=R.filter(x=>x.c===r.c).indexOf(r),sim=[...(lk?[lk]:[]),...[...pari.slice(j),...pari.slice(0,j)].filter(x=>x!==lk)].slice(0,4);
+ V.innerHTML=bri([C[r.c][0],"cat-"+r.c],[r.t])+`<div class="ric" style="--h:${r.h}"><div><h1>${r.t}</h1><dl class="dati">${d.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl><div class="bts"><button class="bt" id="via" type="button">Inizia a cucinare</button><button class="bt b2" type="button" data-p="${r.id}" data-t="1" aria-pressed="${P.has(r.id)}">${P.has(r.id)?"Salvata":"Salva"}</button><button class="bt b2" id="cor" type="button">Copia</button><button class="bt b2" id="shr" type="button">Condividi</button></div></div>${ill(r)}</div>
+${r.a?`<p class="avv"><b>Nota sulla trascrizione</b>${r.a}</p>`:""}
+<div class="due"><section><h2>Ingredienti</h2><div class="dosi" role="group" aria-label="Dosi">${[[.5,"½"],[1,"1×"],[1.5,"1½"],[2,"2×"],[3,"3×"]].map(x=>`<button type="button" data-x="${x[0]}" aria-pressed="${x[0]===1}">${x[1]}</button>`).join("")}</div>
+<div class="ing">${r.i.map((s,n)=>s[0]==="#"?`<h3>${s.slice(1)}</h3>`:`<label><input type="checkbox" id="i${n}"><span data-n="${n}">${s}</span></label>`).join("")}</div><p id="avd" hidden>Le quantità scritte nel procedimento, i tempi e gli stampi restano quelli del quaderno.</p><button class="bt b2" id="cp" type="button">Copia la lista della spesa</button></section>
+<section><h2>Procedimento</h2><ol class="passi">${r.s.map(s=>`<li>${s}</li>`).join("")}</ol>${r.n?`<p class="nota">${r.n}</p>`:""}${r.r?`<p class="avv"><b>Contiene uova crude o poco cotte</b>Usa uova freschissime o pastorizzate. Evitala per bambini piccoli, donne in gravidanza e persone fragili.</p>`:""}
+<details><summary>Vedi la ricetta sul quaderno</summary><img loading="lazy" src="quaderno/${r.id}.jpg" alt="${r.t}, ricetta scritta a mano sul quaderno"><div class="bts fo"><button class="bt b2" id="cof" type="button">Copia foto</button><button class="bt b2" id="shf" type="button">Condividi foto</button></div></details></section></div>
+<section class="s"><div class="sh"><h2>Ti potrebbero piacere</h2><a href="#cat-${r.c}">Vedi tutte</a></div><div class="gr">${sim.map(card).join("")}</div></section>`;
+ const Q=s=>V.querySelector(s);
+ Q(".dosi").onclick=v=>{const b=v.target.closest("button");if(!b)return;dx=+b.dataset.x;for(const c of V.querySelectorAll(".dosi button"))c.setAttribute("aria-pressed",c===b);for(const s of V.querySelectorAll("[data-n]"))s.textContent=dose(r.i[s.dataset.n],dx);$("#avd").hidden=dx===1};
+ $("#cp").onclick=async e=>{const b=e.target,t=r.t+"\n"+[...V.querySelectorAll(".ing label")].filter(l=>!l.firstChild.checked).map(l=>"- "+l.textContent).join("\n");try{await navigator.clipboard.writeText(t);b.textContent="Lista copiata"}catch(x){b.textContent="Copia non riuscita"}setTimeout(()=>b.textContent="Copia la lista della spesa",2000)};
+ $("#via").onclick=()=>cucina(r);
+ // copia e condividi: ricetta (con le dosi scelte) e foto del quaderno
+ const link=location.href.split("#")[0]+"#"+r.id,img=Q("details img"),nome=r.id+".jpg";let foto;
+ const esito=(b,t)=>{b.dataset.o??=b.textContent;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=b.dataset.o,2200)};
+ const prendi=()=>foto??=fetch(img.src).then(x=>{if(!x.ok)throw 0;return x.blob()}).catch(e=>{foto=null;throw e});
+ const scarica=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await prendi());a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+ Q("details").ontoggle=e=>{if(e.target.open)prendi().catch(()=>{})};
+ $("#cor").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(testo(r,link));esito(b,"Copiata")}catch(x){esito(b,"Non riuscita")}};
+ $("#shr").onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)await navigator.share({title:r.t,text:r.t+", dalle ricette di Anna",url:link});else{await navigator.clipboard.writeText(link);esito(b,"Link copiato")}}catch(x){if(x.name!=="AbortError")esito(b,"Non riuscita")}};
+ $("#cof").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.write([new ClipboardItem({"image/png":prendi().then(png)})]);esito(b,"Foto copiata")}catch(x){esito(b,"Non riuscita")}};
+ $("#shf").onclick=async e=>{const b=e.currentTarget;try{const f=new File([await prendi()],nome,{type:"image/jpeg"});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:r.t});else{await scarica();esito(b,"Foto scaricata")}}catch(x){if(x.name!=="AbortError")esito(b,"Non riuscita")}}}
+const testo=(r,link)=>[r.t.toUpperCase(),[r.f&&"Forno: "+r.f,r.m&&(r.f?"Cottura: ":"Come: ")+r.m,r.q&&"Dose e stampo: "+r.q,dx!==1&&"Dosi: "+String(dx).replace(".",",")+"×"].filter(Boolean).join("\n"),"INGREDIENTI\n"+r.i.map(s=>s[0]==="#"?s.slice(1)+":":"- "+dose(s,dx)).join("\n"),"PROCEDIMENTO\n"+r.s.map((s,n)=>n+1+". "+s).join("\n")+(dx!==1?"\n(Le quantità nel procedimento, i tempi e gli stampi sono quelli del quaderno.)":""),r.n&&"Nota di Anna: "+r.n,r.a&&"Nota sulla trascrizione: "+r.a,r.r&&"Attenzione: contiene uova crude o poco cotte.",link].filter(Boolean).join("\n\n");
+const png=b=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),i=new Image;i.onload=()=>{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);URL.revokeObjectURL(u);c.toBlob(x=>x?ok(x):no(Error("png")),"image/png")};i.onerror=no;i.src=u});
+// ---- modalità cucina
+let cr,ci=0;
+function passo(){$("#cn").textContent=`Passo ${ci+1} di ${cr.s.length}`;$("#ct").textContent=cr.s[ci];$("#cb").style.width=(ci+1)/cr.s.length*100+"%";$("#ci").disabled=!ci;$("#ca").textContent=ci===cr.s.length-1?"Fatto":"Avanti"}
+function cucina(r){cr=r;ci=0;passo();$("#cuc").showModal()}
+const avanti=()=>{if(ci<cr.s.length-1){ci++;passo()}else $("#cuc").close()},dietro=()=>{if(ci){ci--;passo()}};
+$("#ca").onclick=avanti;$("#ci").onclick=dietro;$("#cx").onclick=()=>$("#cuc").close();
+$("#cuc").addEventListener("keydown",e=>{if(e.key==="ArrowRight")avanti();if(e.key==="ArrowLeft")dietro()});
+// ---- navigazione
+const pos={};let clic=true;try{history.scrollRestoration="manual"}catch(e){}
+function vai(){const h=location.hash.slice(1),r=R.find(r=>r.id===h);menu(false);cur=h;let t="";
+ const casaV=!h||h==="home";$("#home").hidden=!casaV;V.hidden=casaV;if($("#cuc").open)$("#cuc").close();
+ if(h!=="cerca")$("#q").value="";
+ if(casaV)casa();else if(r){t=r.t;scheda(r)}
+ else if(h.startsWith("cat-")&&C[h.slice(4)]){const k=h.slice(4);t=C[k][0];elenco(t,C[k][1],R.filter(r=>r.c===k))}
+ else if(E[h]){t=E[h][0];elenco(t,COL[2],R.filter(E[h][1]))}
+ else if(h.startsWith("ing-")&&I[h.slice(4)]){const k=h.slice(4);t=I[k][0];elenco(t,COL[4],R.filter(I[k][1]))}
+ else if(h==="ingredienti"){t="Ingredienti";V.innerHTML=bri([t])+`<h1 style="--h:${COL[4]}"><span class="hl">Cosa hai in casa?</span></h1><div class="chips">${Object.keys(I).map(chipI).join("")}</div>`}
+ else if(h==="preferite"){t="Preferite";elenco("Le tue preferite",COL[0],R.filter(r=>P.has(r.id)),"Non hai ancora salvato ricette. Tocca il cuore su una ricetta per ritrovarla qui, su questo dispositivo.")}
+ else if(h==="cerca")cerca();
+ else{t="Tutte le ricette";elenco(t,COL[1],R)}
+ for(const a of document.querySelectorAll(".top nav a"))a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
+ document.title=t?t+" | Le ricette di Anna":"Le ricette di Anna";scrollTo(0,clic?0:pos[h]||0);clic=false}
+function cerca(){const q=$("#q").value.trim();elenco(q?`Risultati per “${q}”`:"Cerca una ricetta",COL[2],q?trova(q):R,"Nessuna ricetta trovata. Prova con una parola sola, per esempio “ricotta”.")}
+function menu(a){$("#menu").hidden=!a;$("#mb").setAttribute("aria-expanded",a);$("#mb").textContent=a?"Chiudi":"Menu"}
+$("#mb").onclick=()=>menu($("#menu").hidden);
+addEventListener("scroll",()=>{if(cur===location.hash.slice(1))pos[cur]=scrollY},{passive:true});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){clic=true;if(a.hash===location.hash){menu(false);scrollTo(0,0);clic=false}return}
+ const p=e.target.closest("[data-p]");if(p){const i=p.dataset.p;P.has(i)?P.delete(i):P.add(i);try{localStorage.setItem("ricette-preferite",JSON.stringify([...P]))}catch(x){}conta();for(const b of document.querySelectorAll(`[data-p="${i}"]`)){b.setAttribute("aria-pressed",P.has(i));if(b.dataset.t)b.textContent=P.has(i)?"Salvata":"Salva"}return}
+ const f=e.target.closest("[data-f]");if(f){const k=f.dataset.f;on.has(k)?on.delete(k):on.add(k);f.setAttribute("aria-pressed",on.has(k));griglia();return}
+ if(!e.target.closest(".top"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+V.addEventListener("change",e=>{if(e.target.id==="ord"){ord=e.target.value;griglia()}});
+$("#q").addEventListener("input",()=>{if(cur!=="cerca"){clic=true;location.hash="cerca"}else{cerca();scrollTo(0,0)}});
+$("#fs").addEventListener("submit",e=>{e.preventDefault();$("#q").blur()});
+$("#caso").onclick=()=>{clic=true;location.hash=R[Math.random()*R.length|0].id};
+addEventListener("hashchange",vai);conta();vai();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script></body></html>
