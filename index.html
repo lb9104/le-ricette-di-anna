@@ -88,6 +88,7 @@ section.s{padding-top:44px}.sh{display:flex;justify-content:space-between;align-
 .ric svg.ill{width:100%;max-height:250px;display:block}.dati{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0 0 20px}.dati div{display:flex;flex-direction:column}.dati dt{font-size:15px}.dati dd{margin:0;font:700 21px/1.2 "Shantell Sans",cursive}
 .ric .b2{background:#fff;color:#35101a}
 .due{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}.due h2{font-size:27px;margin-bottom:12px}.due h3{font-size:19px;margin:20px 0 4px}
+.aiuto ol{padding-left:22px;margin:8px 0}.aiuto li{margin:6px 0}
 .dosi{display:flex;gap:6px;margin-bottom:10px}.dosi button{flex:1;min-height:44px;border:0;border-radius:6px;background:var(--field)}.dosi [aria-pressed=true]{background:var(--cop);color:#fff;font-weight:700}
 .ing label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}.ing input{width:22px;height:22px;flex:none;accent-color:var(--cop)}.ii{width:34px;height:34px;flex:none;padding:4px;border-radius:8px;background:#fdeef1}.ing input:checked~.ii{opacity:.45}.ing input:checked~span{text-decoration:line-through;color:var(--soft)}
 #cp{margin-top:16px}#avd{color:var(--soft);font-size:15px;margin:10px 0 0}
@@ -242,6 +243,8 @@ const PL={uovo:"uova",tuorlo:"tuorli",albume:"albumi",bustina:"bustine",cucchiai
 const accorda=s=>{const m=s.match(/^([\d,½¼¾–]+) (\S+?)(,?)(?= |$)/);if(!m)return s;const uno=/^(1|½|¼|¾)$/.test(m[1]),w=(uno?SG:PL)[m[2]];return w?s.replace(m[2],w):s};
 const dose=(s,x)=>x===1?s:accorda(s.replace(/^([½¼¾]|\d+(?:,\d+)?)(?:–(\d+(?:,\d+)?))?(?=\s)(.*)$/,(m,a,b,u)=>fmt(num(a)*x,u)+(b?"–"+fmt(num(b)*x,u):"")+u));
 
+// lista della spesa: su iPhone e iPad passa gli ingredienti (uno per riga) a un comando rapido, che li mette in Promemoria
+const COMANDO="Lista della spesa",IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let dx=1;
 function scheda(r){dx=1;const h=C[r.c][1];V.style.setProperty("--h",h);
  const d=[["Forno",r.f],[r.f?"Cottura":"Come",r.m],["Dose e stampo",r.q],["Senza glutine",r.gv]].filter(x=>x[1]);
@@ -249,20 +252,21 @@ function scheda(r){dx=1;const h=C[r.c][1];V.style.setProperty("--h",h);
  V.innerHTML=bri([C[r.c][0],"cat-"+r.c],[r.t])+`<div class="ric" style="--h:${r.h}"><div><h1>${r.t}</h1><dl class="dati">${d.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl><div class="bts"><button class="bt" id="via" type="button">Inizia a cucinare</button><button class="bt b2" type="button" data-p="${r.id}" data-t="1" aria-pressed="${P.has(r.id)}">${P.has(r.id)?"Salvata":"Salva"}</button><button class="bt b2" id="cor" type="button">Copia</button><button class="bt b2" id="shr" type="button">Condividi</button></div></div>${ill(r)}</div>
 ${r.a?`<p class="avv"><b>Nota sulla trascrizione</b>${r.a}</p>`:""}
 <div class="due"><section><h2>Ingredienti</h2><div class="dosi" role="group" aria-label="Dosi">${[[.5,"½"],[1,"1×"],[1.5,"1½"],[2,"2×"],[3,"3×"]].map(x=>`<button type="button" data-x="${x[0]}" aria-pressed="${x[0]===1}">${x[1]}</button>`).join("")}</div>
-<div class="ing">${r.i.map((s,n)=>s[0]==="#"?`<h3>${s.slice(1)}</h3>`:`<label><input type="checkbox" id="i${n}">${icona(s)}<span data-n="${n}">${s}</span></label>`).join("")}</div><p id="avd" hidden>Le quantità scritte nel procedimento, i tempi e gli stampi restano quelli del quaderno.</p><button class="bt b2" id="cp" type="button">Copia la lista della spesa</button></section>
+<div class="ing">${r.i.map((s,n)=>s[0]==="#"?`<h3>${s.slice(1)}</h3>`:`<label><input type="checkbox" id="i${n}">${icona(s)}<span data-n="${n}">${s}</span></label>`).join("")}</div><p id="avd" hidden>Le quantità scritte nel procedimento, i tempi e gli stampi restano quelli del quaderno.</p><div class="bts">${IOS?`<button class="bt" id="sp" type="button">Aggiungi alla lista della spesa</button>`:""}<button class="bt b2" id="cp" type="button">Copia la lista della spesa</button></div>${IOS?`<details class="aiuto"><summary>La prima volta: prepara il comando rapido</summary><ol><li>Apri l’app Comandi Rapidi e crea un comando chiamato esattamente <b>${COMANDO}</b>.</li><li>Aggiungi l’azione <b>Dividi testo</b>: come testo scegli <b>Input comando rapido</b>, separatore <b>Nuove righe</b>.</li><li>Aggiungi <b>Ripeti con ogni elemento</b>.</li><li>Dentro la ripetizione metti <b>Aggiungi nuovo promemoria</b>: come testo <b>Elemento ripetuto</b>, come lista la tua lista della spesa.</li></ol><p>Poi basta il pulsante: gli ingredienti spuntati non vengono aggiunti.</p></details>`:""}</section>
 <section><h2>Procedimento</h2><ol class="passi">${r.s.map(s=>`<li>${s}</li>`).join("")}</ol>${r.n?`<p class="nota">${r.n}</p>`:""}${r.r?`<p class="avv"><b>Contiene uova crude o poco cotte</b>Usa uova freschissime o pastorizzate. Evitala per bambini piccoli, donne in gravidanza e persone fragili.</p>`:""}
 <details><summary>Vedi la ricetta sul quaderno</summary><img loading="lazy" src="quaderno/${r.id}.jpg" alt="${r.t}, ricetta scritta a mano sul quaderno"><div class="bts fo"><button class="bt b2" id="cof" type="button">Copia foto</button><button class="bt b2" id="shf" type="button">Condividi foto</button></div></details></section></div>
 <section class="s"><div class="sh"><h2>Ti potrebbero piacere</h2><a href="#cat-${r.c}">Vedi tutte</a></div><div class="gr">${sim.map(card).join("")}</div></section>`;
  const Q=s=>V.querySelector(s);
  Q(".dosi").onclick=v=>{const b=v.target.closest("button");if(!b)return;dx=+b.dataset.x;for(const c of V.querySelectorAll(".dosi button"))c.setAttribute("aria-pressed",c===b);for(const s of V.querySelectorAll("[data-n]"))s.textContent=dose(r.i[s.dataset.n],dx);$("#avd").hidden=dx===1};
  $("#cp").onclick=async e=>{const b=e.target,t=r.t+"\n"+[...V.querySelectorAll(".ing label")].filter(l=>!l.firstChild.checked).map(l=>"- "+l.textContent).join("\n");try{await navigator.clipboard.writeText(t);b.textContent="Lista copiata"}catch(x){b.textContent="Copia non riuscita"}setTimeout(()=>b.textContent="Copia la lista della spesa",2000)};
+ if(IOS)$("#sp").onclick=e=>{const t=[...V.querySelectorAll(".ing label")].filter(l=>!l.firstChild.checked).map(l=>l.lastChild.textContent).join("\n");if(!t)return esito(e.currentTarget,"Hai già tutto");location.href="shortcuts://run-shortcut?name="+encodeURIComponent(COMANDO)+"&input=text&text="+encodeURIComponent(t)};
  $("#via").onclick=()=>cucina(r);
  // copia e condividi: ricetta (con le dosi scelte) e foto del quaderno
  const link=location.href.split("#")[0]+"#"+r.id,img=Q("details img"),nome=r.id+".jpg";let foto;
  const esito=(b,t)=>{b.dataset.o??=b.textContent;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=b.dataset.o,2200)};
  const prendi=()=>foto??=fetch(img.src).then(x=>{if(!x.ok)throw 0;return x.blob()}).catch(e=>{foto=null;throw e});
  const scarica=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await prendi());a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
- Q("details").ontoggle=e=>{if(e.target.open)prendi().catch(()=>{})};
+ img.closest("details").ontoggle=e=>{if(e.target.open)prendi().catch(()=>{})};
  $("#cor").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(testo(r,link));esito(b,"Copiata")}catch(x){esito(b,"Non riuscita")}};
  $("#shr").onclick=async e=>{const b=e.currentTarget;try{if(navigator.share)await navigator.share({title:r.t,text:r.t+", dalle ricette di Anna",url:link});else{await navigator.clipboard.writeText(link);esito(b,"Link copiato")}}catch(x){if(x.name!=="AbortError")esito(b,"Non riuscita")}};
  $("#cof").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.write([new ClipboardItem({"image/png":prendi().then(png)})]);esito(b,"Foto copiata")}catch(x){esito(b,"Non riuscita")}};
