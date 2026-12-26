@@ -1,6 +1,6 @@
 # Le ricette di Anna
 
-Sito di ricette di dolci, trascritte dal quaderno di cucina di Anna: https://lb9104.github.io/le-ricette-di-anna/
+Sito di ricette dolci e salate, trascritte dal quaderno di cucina di Anna: https://lb9104.github.io/le-ricette-di-anna/
 
 - `ricette.js`: le ricette (una per riga; la legenda dei campi è in testa al file)
 - `index.html`: il sito
