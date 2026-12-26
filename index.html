@@ -106,7 +106,7 @@ dialog .in{height:100%;max-width:860px;margin:auto;padding:16px max(20px,4vw) 24
 <main id="v" class="w pg" hidden></main>
 <dialog id="cuc" aria-label="Modalità cucina"><div class="in"><header><span id="cn"></span><button class="bt" id="cx" type="button">Chiudi</button></header><div id="ct" aria-live="polite"></div><div class="bar"><i id="cb"></i></div><div class="bts"><button class="bt" id="ci" type="button">Indietro</button><button class="bt" id="ca" type="button">Avanti</button></div></div></dialog>
 <footer class="pie"><div class="w"><div><span class="logo">Le ricette di Anna</span><p>Trascritte dal quaderno: dove manca un dato, manca anche qui.</p><p>I filtri guardano gli ingredienti scritti. Per celiachia e allergie controlla sempre le etichette dei prodotti che usi.</p><p>Niente cookie né statistiche: le preferite restano sul tuo dispositivo. Il sito è ospitato su GitHub Pages.</p></div><ul id="fc"></ul></div></footer>
-<script src="ricette.js?v=10"></script>
+<script src="ricette.js?v=11"></script>
 <script>
 {
 const R=window.RICETTE,$=s=>document.querySelector(s),V=$("#v");
@@ -271,9 +271,11 @@ const trova=q=>{const w=norm(q).split(/\s+/).filter(Boolean);return R.filter(r=>
 const FR={"½":.5,"¼":.25,"¾":.75};
 const num=x=>x in FR?FR[x]:parseFloat(x.replace(",","."));
 const fmt=(n,u)=>{const p=/^\s*(g|ml)\b/.test(u);if(p)return String(n>=20?Math.round(n):Math.round(n*10)/10).replace(".",",");const a=Math.floor(n+.001),b=n-a,f=Math.abs(b-.5)<.02?"½":Math.abs(b-.25)<.02?"¼":Math.abs(b-.75)<.02?"¾":"";return b<.02?String(a):f?(a||"")+f:String(Math.round(n*10)/10).replace(".",",")};
-const PL={uovo:"uova",tuorlo:"tuorli",albume:"albumi",bustina:"bustine",cucchiaio:"cucchiai",cucchiaino:"cucchiaini",bicchiere:"bicchieri",tazza:"tazze",panetto:"panetti",pizzico:"pizzichi",limone:"limoni",arancia:"arance",intera:"intere"},SG=Object.fromEntries(Object.entries(PL).map(x=>[x[1],x[0]]));
+const PL={confezione:"confezioni",uovo:"uova",tuorlo:"tuorli",albume:"albumi",bustina:"bustine",cucchiaio:"cucchiai",cucchiaino:"cucchiaini",bicchiere:"bicchieri",tazza:"tazze",panetto:"panetti",pizzico:"pizzichi",limone:"limoni",arancia:"arance",intera:"intere"},SG=Object.fromEntries(Object.entries(PL).map(x=>[x[1],x[0]]));
 const accorda=s=>{const m=s.match(/^([\d,½¼¾–]+) (\S+?)(,?)(?= |$)/);if(!m)return s;const uno=/^(1|½|¼|¾)$/.test(m[1]),w=(uno?SG:PL)[m[2]];return w?s.replace(m[2],w):s};
-const dose=(s,x)=>x===1?s:accorda(s.replace(/^([½¼¾]|\d+(?:,\d+)?)(?:–(\d+(?:,\d+)?))?(?=\s)(.*)$/,(m,a,b,u)=>fmt(num(a)*x,u)+(b?"–"+fmt(num(b)*x,u):"")+u));
+const dose1=(s,x)=>x===1?s:accorda(s.replace(/^([½¼¾]|\d+(?:,\d+)?)(?:–(\d+(?:,\d+)?))?(?=\s)(.*)$/,(m,a,b,u)=>fmt(num(a)*x,u)+(b?"–"+fmt(num(b)*x,u):"")+u));
+// scala anche la quantità tra parentesi: "(½ bustina)", "(o 25 g di fresco)"
+const dose=(s,x)=>dose1(s,x).replace(/\((o )?((?:[½¼¾]|\d+(?:,\d+)?) [^)]+)\)/,(m,o,q)=>"("+(o||"")+dose1(q,x)+")");
 
 let dx=1;
 function scheda(r){dx=1;const h=C[r.c][1];V.style.setProperty("--h",h);
