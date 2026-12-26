@@ -106,7 +106,7 @@ dialog .in{height:100%;max-width:860px;margin:auto;padding:16px max(20px,4vw) 24
 <main id="v" class="w pg" hidden></main>
 <dialog id="cuc" aria-label="Modalità cucina"><div class="in"><header><span id="cn"></span><button class="bt" id="cx" type="button">Chiudi</button></header><div id="ct" aria-live="polite"></div><div class="bar"><i id="cb"></i></div><div class="bts"><button class="bt" id="ci" type="button">Indietro</button><button class="bt" id="ca" type="button">Avanti</button></div></div></dialog>
 <footer class="pie"><div class="w"><div><span class="logo">Le ricette di Anna</span><p>Trascritte dal quaderno: dove manca un dato, manca anche qui.</p><p>I filtri guardano gli ingredienti scritti. Per celiachia e allergie controlla sempre le etichette dei prodotti che usi.</p><p>Niente cookie né statistiche: le preferite restano sul tuo dispositivo. Il sito è ospitato su GitHub Pages.</p></div><ul id="fc"></ul></div></footer>
-<script src="ricette.js?v=14"></script>
+<script src="ricette.js?v=15"></script>
 <script>
 {
 const R=window.RICETTE,$=s=>document.querySelector(s),V=$("#v");
@@ -122,7 +122,7 @@ for(const r of R){r.id=norm(r.t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
 const E={"senza-uova":["Senza uova",r=>!/uov|album|tuorl/.test(r.ing)],"senza-burro":["Senza burro",r=>!/burro|\bmou\b/.test(r.ing)],"senza-glutine":["Senza glutine o adattabili",r=>r.g||r.gv],"senza-forno":["Senza forno",r=>!r.f&&!r.o],veloci:["Cuociono in 20 minuti",r=>r.min<=20]};
 const re=x=>r=>x.test(r.ing);
 const I={cioccolato:["Cioccolato",re(/cioccolato/)],cacao:["Cacao",re(/cacao/)],ricotta:["Ricotta",re(/ricotta/)],yogurt:["Yogurt",re(/yogurt/)],mascarpone:["Mascarpone",re(/mascarpone/)],philadelphia:["Philadelphia",re(/philadelphia/)],panna:["Panna",re(/panna/)],albumi:["Albumi avanzati",r=>/album/.test(r.ing)&&!/tuorl|\buov/.test(r.ing)],mele:["Mele",r=>/\bmel[ae]\b/.test(r.ing.replace(/aceto di mele/g,""))],limone:["Limone",re(/limone/)],arancia:["Arancia",re(/aranci?a|arance/)],banane:["Banane",re(/banan/)],"frutta-secca":["Noci, nocciole e mandorle",re(/\bnoci\b|\bnocciol|mandorl/)],miele:["Miele",r=>/\d+ g miele/.test(r.ing)],cannella:["Cannella",re(/cannella/)],caffe:["Caffè",re(/caffe/)],marmellata:["Marmellata",re(/marmellata|confettura/)],lievito:["Lievito di birra",re(/lievito di birra/)],parmigiano:["Parmigiano e pecorino",re(/parmigiano|pecorino|\bgrana\b/)],spinaci:["Spinaci",re(/spinaci/)],patate:["Patate",re(/patate/)],olive:["Olive",re(/\bolive\b/)],salumi:["Prosciutto e mortadella",re(/prosciutto|mortadella/)],semi:["Semi",re(/\bsemi (misti|,)|\bsemi, |sesamo/)]};
-const LINK={"red-velvet-cupcake":"frosting-red-velvet","red-velvet-cake":"frosting-red-velvet","frosting-red-velvet":"red-velvet-cake","frosting-al-caramello":"salsa-mou","salsa-mou":"frosting-al-caramello","tiramisu":"crema-mascarpone-con-uova-pastorizzate","torta-al-testo":"torta-al-testo-con-lievito-di-birra","torta-al-testo-con-lievito-di-birra":"torta-al-testo",pizza:"pizza-con-lievito-madre-secco","pizza-con-lievito-madre-secco":"pizza","panini-al-latte":"panini-soffici-al-latte","panini-al-latte-salati-e-dolci":"panini-soffici-al-latte","panini-soffici-al-latte":"burger-buns","torta-di-pasqua":"torta-al-formaggio","torta-al-formaggio":"torta-di-pasqua",focaccia:"focaccia-al-formaggio","focaccia-al-formaggio":"torta-al-formaggio","mini-calzoni":"mini-crescioni","mini-crescioni":"mini-calzoni","torta-fredda-allo-yogurt":"torta-fredda-allo-yogurt-seconda-versione"};
+const LINK={"red-velvet-cupcake":"frosting-red-velvet","red-velvet-cake":"frosting-red-velvet","frosting-red-velvet":"red-velvet-cake","frosting-al-caramello":"salsa-mou","salsa-mou":"frosting-al-caramello","torta-paradiso-farcita":"crema-mascarpone-con-uova-pastorizzate","tiramisu":"crema-mascarpone-con-uova-pastorizzate","torta-al-testo":"torta-al-testo-con-lievito-di-birra","torta-al-testo-con-lievito-di-birra":"torta-al-testo","panini-al-latte":"panini-soffici-al-latte","panini-al-latte-salati-e-dolci":"panini-soffici-al-latte","panini-soffici-al-latte":"burger-buns","torta-di-pasqua":"torta-al-formaggio","torta-al-formaggio":"torta-di-pasqua","focaccia-al-formaggio":"torta-al-formaggio","mini-calzoni":"mini-crescioni","mini-crescioni":"mini-calzoni","torta-fredda-allo-yogurt":"torta-fredda-allo-yogurt-seconda-versione"};
 // ---- illustrazioni
 const S={
 pizza:rossa=>`<ellipse cx="60" cy="54" rx="52" ry="33" fill="#b87832"/><ellipse cx="60" cy="48" rx="52" ry="33" fill="#eebb70"/><ellipse cx="60" cy="47" rx="43" ry="26" fill="#d92a3c"/>${rossa===1?'<path d="M34 42c8-8 20-10 30-8M46 58c12 5 28 3 38-5" stroke="#f0707e" stroke-width="4" fill="none" stroke-linecap="round"/>':'<g fill="#fffaf0"><ellipse cx="40" cy="40" rx="10" ry="6"/><ellipse cx="74" cy="34" rx="11" ry="6"/><ellipse cx="60" cy="55" rx="11" ry="6"/><ellipse cx="87" cy="52" rx="8" ry="5"/><ellipse cx="32" cy="56" rx="7" ry="4"/></g><path d="M52 36c4-8 12-6 12-6 0 6-6 9-12 6zM76 60c2-7 10-7 10-7 1 6-4 9-10 7z" fill="#3f9a4c"/>'}`,
@@ -241,11 +241,11 @@ const QI=[
 const icona=t=>{t=norm(t);let b,p=1e9;for(const[x,d]of QI){const i=t.search(x);if(i>=0&&i<p){p=i;b=d}}return b?`<svg class="ii" viewBox="0 0 24 24" fill="none" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`:""};
 // ---- preferite (restano su questo dispositivo)
 // titoli corretti: i vecchi indirizzi e le preferite salvate continuano a funzionare
-const VECCHI={"mini-crescione":"mini-crescioni","pizzette-per-feste-e-aperitivi":"pizzette-rosse-per-feste-e-aperitivi"};
+const VECCHI={pizza:"cat-pizze",focaccia:"focaccia-al-formaggio","pizza-con-lievito-madre-secco":"cat-pizze","mini-crescione":"mini-crescioni","pizzette-per-feste-e-aperitivi":"pizzette-rosse-per-feste-e-aperitivi"};
 let P=new Set();try{P=new Set(JSON.parse(localStorage.getItem("ricette-preferite")||"[]").map(x=>VECCHI[x]||x))}catch(e){}
 const conta=()=>{$("#np").textContent=P.size?`\u00a0(${P.size})`:""};
 const cuore=r=>`<button class="cu" type="button" data-p="${r.id}" aria-pressed="${P.has(r.id)}" aria-label="Salva ${r.t} tra le preferite"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 14.500 3.500 8.700C3.500 4 9.500 3 12 7c2.500-4 8.500-3 8.500 1.700C20.500 14.500 12 20 12 20z"/></svg></button>`;
-const tempo=r=>r.o?"cottura non indicata":[r.f,r.m].filter(Boolean).join(", ");
+const tempo=r=>r.o===1?"cottura non indicata":[r.f,r.m].filter(Boolean).join(", ");
 const card=r=>`<div class="card" style="--h:${r.h}"><a href="#${r.id}"><span class="im">${ill(r)}</span><b>${r.t}</b><small>${tempo(r)||"Impasto base"}</small></a>${cuore(r)}</div>`;
 const n=f=>R.filter(f).length,catN=k=>n(r=>r.c===k),macN=m=>n(r=>macro(r.c)===m);
 const voce=(h,t,q)=>`<li><a href="#${h}">${t} <span>${q}</span></a></li>`;
@@ -282,7 +282,7 @@ const dose=(s,x)=>dose1(s,x).replace(/\((o )?((?:[½¼¾]|\d+(?:,\d+)?) [^)]+)\)
 
 let dx=1;
 function scheda(r){dx=1;const h=C[r.c][1];V.style.setProperty("--h",h);
- const d=[["Forno",r.f],[r.f?"Cottura":"Come",r.m],["Cottura",r.o&&"non indicata"],["Dose e stampo",r.q],["Senza glutine",r.gv]].filter(x=>x[1]);
+ const d=[["Forno",r.f],[r.f?"Cottura":"Come",r.m],["Cottura",r.o===1&&"non indicata"],["Dose e stampo",r.q],["Senza glutine",r.gv]].filter(x=>x[1]);
  const lk=R.find(x=>x.id===LINK[r.id]),pari=R.filter(x=>x.c===r.c&&x!==r),j=R.filter(x=>x.c===r.c).indexOf(r),sim=[...(lk?[lk]:[]),...[...pari.slice(j),...pari.slice(0,j)].filter(x=>x!==lk)].slice(0,4);
  V.innerHTML=bri([M[macro(r.c)][0],macro(r.c)],[C[r.c][0],"cat-"+r.c],[r.t])+`<div class="ric" style="--h:${r.h}"><div><h1>${r.t}</h1><dl class="dati">${d.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl><div class="bts"><button class="bt" id="via" type="button">Inizia a cucinare</button><button class="bt b2" type="button" data-p="${r.id}" data-t="1" aria-pressed="${P.has(r.id)}">${P.has(r.id)?"Salvata":"Salva"}</button><button class="bt b2" id="cor" type="button">Copia</button><button class="bt b2" id="shr" type="button">Condividi</button></div></div>${ill(r)}</div>
 ${r.a?`<p class="avv"><b>Nota sulla trascrizione</b>${r.a}</p>`:""}
